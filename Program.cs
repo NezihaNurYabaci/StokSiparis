@@ -21,6 +21,11 @@ while (devam)
     {
         Console.WriteLine("Yakında");
     }
+    else if (secim == "3")
+    {
+        devam = false;
+        Console.WriteLine("Yakında");
+    }
     else if (secim == "0")
     {
         devam = false;
@@ -31,3 +36,5 @@ while (devam)
         Console.WriteLine("Geçersiz seçim");
     }
 }
+
+
