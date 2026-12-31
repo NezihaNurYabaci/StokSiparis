@@ -1,12 +1,9 @@
 ﻿
 using StokSiparis;
 
-Urun urun1 = new Urun(1, "telefon", 30000m, 45);
-Console.WriteLine($"Ad: {urun1.Ad} , Fiyat: {urun1.Fiyat} TL , Stok: {urun1.Stok}");
-Urun urun2 = new Urun(2, "tablet", 25000m, 30);
-Console.WriteLine($"Ad: {urun2.Ad} , Fiyat: {urun2.Fiyat} TL , Stok: {urun2.Stok}");
-urun1.Stok = urun1.Stok - 1;
-Console.WriteLine(urun1.Stok);
+List<Urun> urunler = new List<Urun>();
+urunler.Add(new Urun(1, "Telefon", 30000m, 45));
+urunler.Add(new Urun(2, "Tablet", 25000m, 30));
 
 bool devam = true;
 void MenuyuGoster()
@@ -25,11 +22,30 @@ while (devam)
     string? secim = Console.ReadLine();
     if (secim == "1")
     {
-        Console.WriteLine("Yakında");
+        Console.Write("Ürün adı: ");
+        string ad = Console.ReadLine() ?? "";
+        Console.Write("Stok: ");
+        string? stokGirdi = Console.ReadLine();
+        Console.Write("Fiyat: ");
+        string? fiyatGirdi = Console.ReadLine();
+        if (int.TryParse(stokGirdi, out int stok) && decimal.TryParse(fiyatGirdi, out decimal fiyat))
+        {
+            int yeniId = urunler.Count + 1;
+            urunler.Add(new Urun(yeniId, ad, fiyat, stok ));
+            Console.WriteLine("Ürün eklendi.");
+        } 
+        else 
+        {
+            Console.WriteLine("Fiyat ve stok sayı olmalı."); 
+        }
+
     }
     else if (secim == "2")
     {
-        Console.WriteLine("Yakında");
+        foreach(Urun urn in urunler)
+        {
+            Console.WriteLine($"{urn.Id} - {urn.Ad} | {urn.Fiyat} TL | Stok: {urn.Stok}");
+        }
     }
     else if (secim == "3")
     {
